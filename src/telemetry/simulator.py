@@ -1,0 +1,1 @@
+"""Generates simulated events"""
