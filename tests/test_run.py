@@ -1,6 +1,6 @@
 """Test file for all tests in run.py"""
 
-from telemetry.run import main
+from src.telemetry.run import main
 
 
 def test_run_main():
