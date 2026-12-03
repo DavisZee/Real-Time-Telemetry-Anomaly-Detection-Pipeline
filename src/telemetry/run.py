@@ -1,5 +1,6 @@
 def main():
-    print("telemetry pipeline works")
+    print("telemetry pipeline test")
+    return -1
 
 
 if __name__ == "__main__":
