@@ -16,6 +16,13 @@ def test_returns_requested_count():
 def test_zero_events():
     assert generate_events(0, seed=1) == []
 
-    
+def test_timestamps_never_decrease():
+    ts = [e.timestamp for e in generate_events(500, seed=1)]
+    assert ts == sorted(ts)
 
+def test_same_seed_gives_same_events():
+    assert generate_events(200, seed=42) == generate_events(200, seed=42)
+
+def test_different_seeds_different_events():
+    assert generate_events(200, seed=1) != generate_events(200, seed= 3)
 
