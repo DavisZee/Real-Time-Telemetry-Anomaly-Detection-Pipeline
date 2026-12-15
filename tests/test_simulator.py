@@ -26,3 +26,23 @@ def test_same_seed_gives_same_events():
 def test_different_seeds_different_events():
     assert generate_events(200, seed=1) != generate_events(200, seed= 3)
 
+def test_median_latency_is_close_to_config():
+    events = generate_events(20000, seed=5)
+    charge = [e.latency_ms for e in events if e.endpoint == "/charge"]
+    assert 100 < statistics.median(charge) < 140 # configured median is 120
+
+def test_burst_forces_errors_only_for_that_service_and_window():
+    burst = BurstSpec("payments", start=50, end=100, error_rate=1.0)
+    events = generate_events(3000, seed=7, bursts=(burst,))
+
+    inside = [e for e in events if e.service == "payments" and 50 <= e.timestamp < 100]
+    assert inside, "test setup should produce payments events in the window"
+    assert all(e.is_error for e in inside)
+
+    others = [e for e in events if e.service != "payments" and 50 <= e.timestamp < 100]
+    assert sum(e.is_error for e in others) / len(others) < 0.05
+
+def test_negative_count_rejected():
+    import pytest
+    with pytest.raises(ValueError):
+        generate_events(-1)
