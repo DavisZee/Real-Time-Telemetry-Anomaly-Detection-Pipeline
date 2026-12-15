@@ -1,7 +1,7 @@
 """Test files for simulators"""
 import statistics
 
-from src.telemetry.simulator import EndpointConfig, ServiceConfig, SERVICES, BurstSpec, generate_events
+from telemetry.simulator import EndpointConfig, ServiceConfig, SERVICES, BurstSpec, generate_events
 
 def test_endpoint_config_creation():
     ep1 = EndpointConfig(name="/login", median=50.0, normal_error_rate=0.001)
